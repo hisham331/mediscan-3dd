@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDISCAN 3D – Smart Medicine Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="pill"></div><p>Starting MEDISCAN 3D…</p></div>
+<canvas id="bg"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#home"><span class="dot"></span>MEDISCAN <b>3D</b></a>
+  <button id="burger" aria-label="Menu">☰</button>
+  <nav id="menu">
+    <a href="#home" class="on">Home</a><a href="#scanner">Scanner</a><a href="#database">Medicine Database</a>
+    <a href="#dashboard">Dashboard</a><a href="#ads">Ads</a>
+    <a href="#contact" class="cta">Login / Sign Up</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1>SMART MEDICINE.<br>SAFER HEALTH.</h1>
+    <p>Scan, Verify, Analyze and Discover Everything About Your Medicine in Seconds.</p>
+    <div class="row"><a class="btn" href="#scanner">START SCANNING</a><a class="btn ghost" href="#about">EXPLORE PLATFORM</a></div>
+  </div>
+  <canvas id="heroCanvas"></canvas>
+</section>
+
+<section id="scanner" class="center">
+  <h2>SCAN YOUR MEDICINE</h2>
+  <p class="sub">Instantly discover complete pharmaceutical information.</p>
+  <div class="scanner" id="drop">
+    <div class="frame"><span></span><span></span><span></span><span></span></div>
+    <video id="cam" playsinline muted hidden></video>
+    <img id="preview" alt="" hidden>
+    <div class="idle" id="idle">Drop a medicine image here<br><small>or choose an option below</small></div>
+    <div class="laser" id="laser" hidden></div>
+    <div class="prog" id="prog" hidden><i></i><em>Scanning…</em></div>
+  </div>
+  <div class="row wrap">
+    <button class="btn" id="bCam">📷 Camera</button>
+    <button class="btn ghost" id="bUp">🖼 Upload image</button>
+    <button class="btn ghost" id="bBar">▮▮ Barcode / QR</button>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+  <div class="row search"><input id="q" placeholder="Search medicine name or barcode…" list="names"><datalist id="names"></datalist><button class="btn" id="bSearch">Search</button></div>
+  <div class="row wrap" id="demos"><small>Demo mode – sample records:</small></div>
+  <p class="note" id="scanNote"></p>
+</section>
+
+<section id="result" hidden>
+  <div id="verdict"></div>
+  <div class="stage" id="cards" hidden>
+    <div class="col" id="cL"></div>
+    <div class="prodbox"><canvas id="prodCanvas"></canvas><h3 id="pName"></h3><small>Drag to rotate</small></div>
+    <div class="col" id="cR"></div>
+  </div>
+</section>
+
+<section id="database" class="center">
+  <h2>3D Medicine Visualization</h2>
+  <div class="row wrap" id="types"></div>
+  <canvas id="vizCanvas"></canvas>
+  <small>Drag to rotate.</small>
+</section>
+
+<section id="dashboard" class="wrap2">
+  <h2>Pharmacy Dashboard</h2>
+  <div class="grid stats" id="stats"></div>
+  <div class="two">
+    <div class="card"><h3>Stock by medicine</h3><div id="chart"></div></div>
+    <div class="card"><h3>Scan history</h3><ul id="hist"></ul><button class="btn ghost" id="clr">Clear history</button></div>
+  </div>
+  <div class="card"><h3>Compare medicines</h3>
+    <div class="row"><select id="c1"></select><select id="c2"></select></div><div id="cmp"></div></div>
+</section>
+
+<section id="ads" class="wrap2">
+  <h2>Shop Promotions</h2>
+  <p class="sub">Other shops can promote here with a photo or video.</p>
+  <div class="card adform">
+    <input id="adShop" placeholder="Shop name">
+    <input id="adText" placeholder="Offer or message">
+    <input id="adUrl" placeholder="Photo/video link (optional)">
+    <label class="btn ghost">Choose photo / video<input type="file" id="adFile" accept="image/*,video/*" hidden></label>
+    <button class="btn" id="adAdd">Add promotion</button>
+    <small id="adNote"></small>
+  </div>
+  <div class="grid" id="adGrid"></div>
+</section>
+
+<footer id="contact"><p>Contact &amp; support: support@mediscan3d.example · Demo prototype – not a medical device.</p></footer>
+
+<div id="modal" hidden><div class="card big" id="mbody"></div></div>
+<button id="mute" hidden>🔊 Mute alarm</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
